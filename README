@@ -1,0 +1,31 @@
+# Quanta冬令营全栈项目 - 后端部分
+
+## 项目简介
+基于 Spring Boot + MyBatis + MySQL 实现的用户认证后端服务。
+
+## 已实现功能
+- 用户注册 `POST /register`
+- 用户登录 `POST /login`（返回 JWT Token）
+- 退出登录 `POST /logout`
+- Token 拦截器验证（除登录/注册外接口需携带 Authorization 请求头）
+
+## 技术栈
+- Spring Boot 2.7.18
+- MyBatis 2.3.2
+- MySQL 8.0.46
+- JJWT 0.11.5
+- Lombok
+
+## 数据库设计
+表 `user`: id, username, password
+
+## 如何运行
+1. 启动本地 MySQL，数据库名 `quanta`。
+2. 修改 `src/main/resources/application.properties` 中的数据库密码。
+3. 运行 `QuantaApplication.main()`。
+4. 接口地址：`http://localhost:8080`
+
+## 未实现/待完善
+- 手机验证码登录
+- 文件上传
+- 部署到云服务器
