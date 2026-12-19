@@ -4,6 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- 继承 Spring Boot 2.7.18 父工程，统一管理依赖版本，兼容 Java 8 -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -11,37 +12,49 @@
         <relativePath/>
     </parent>
 
+    <!-- 项目坐标 -->
     <groupId>com.example</groupId>
     <artifactId>quanta-backend</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+    <!-- 编译和编码配置 -->
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- 跳过单元测试，避免模板自带的测试类导致打包失败 -->
         <maven.test.skip>true</maven.test.skip>
     </properties>
 
     <dependencies>
+        <!-- Spring Web：提供 REST 接口能力，接收 HTTP 请求并返回 JSON -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
+        <!-- MyBatis：持久层框架，负责 Java 和 MySQL 之间的 SQL 映射 -->
         <dependency>
             <groupId>org.mybatis.spring.boot</groupId>
             <artifactId>mybatis-spring-boot-starter</artifactId>
             <version>2.3.2</version>
         </dependency>
+
+        <!-- MySQL 驱动：Java 连接 MySQL 数据库的桥梁 -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
+
+        <!-- Lombok：通过 @Data 自动生成 getter/setter 等方法，简化实体类 -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
+
+        <!-- JJWT：JWT Token 的生成与解析工具 -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
@@ -60,12 +73,14 @@
             <scope>runtime</scope>
         </dependency>
     </dependencies>
-         <build>
-    <plugins>
-        <plugin>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-maven-plugin</artifactId>
-        </plugin>
-    </plugins>
-</build>
+
+    <!-- 打包配置：把项目打成可执行 jar，支持 java -jar 直接运行 -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
 </project>
